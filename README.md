@@ -13,14 +13,27 @@
 
 | 영역 | 기술 |
 | --- | --- |
-| Backend | ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) |
+| Backend | ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![JPA](https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square&logo=spring&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) |
 | Database | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) |
-| Cloud | ![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white) |
+| DevOps | ![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) |
 | Mobile | ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white) |
 
 ---
 
 ### 📌 대표 프로젝트
+
+#### [소아과 진료 예약 API](https://github.com/yshskek/pediatric-reservation-api) · 동시성 제어와 자동 배포 (개인 프로젝트, 2026.12)
+
+> 정원이 10명 남은 진료 시간에 100명이 동시에 예약하면 어떻게 될까?
+
+BabySense에서 겪은 소아과 예약 문제를 Spring Boot로 풀며, 설계부터 배포까지 혼자 진행했습니다.
+
+- **동시 예약 문제 재현** · 100명이 동시에 예약하는 테스트를 만들자 정원 10명에 예약이 98건까지 생겼습니다. 원인은 같은 남은 자리 수를 읽고 서로 덮어쓰는 갱신 손실이었습니다.
+- **해결 방법 비교** · 비관적 락, 낙관적 락, 원자적 UPDATE를 같은 조건에서 측정해 비교했고, 재시도 코드 없이 정원 규칙을 한 곳에 둘 수 있는 비관적 락을 골랐습니다. 이제 정확히 10명만 성공합니다.
+- **실제 DB에서 다시 확인** · H2에서 통과한 락을 PostgreSQL 17에서 다시 검증하고, 락을 빼면 테스트가 실패하는 것까지 확인했습니다.
+- **자동 배포** · main에 push하면 PostgreSQL로 테스트한 뒤 이미지를 GHCR에 올리고, EC2 서버가 새 이미지를 받아 스스로 교체합니다.
+
+`Java 21` `Spring Boot` `JPA` `PostgreSQL` `Docker` `GitHub Actions` `AWS EC2`
 
 #### [BabySense](https://github.com/2skyy/BabySence) · 영유아 케어 의사결정 지원 앱 (4인 팀 졸업 작품, 2026.03 ~)
 
