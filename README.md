@@ -36,7 +36,7 @@ BabySense에서 겪은 소아과 예약 문제를 Spring Boot로 풀며, 설계�
 
 `Java 21` `Spring Boot` `JPA` `PostgreSQL` `Docker` `GitHub Actions` `AWS EC2`
 
-#### [BabySense](https://github.com/2skyy/BabySence) · 영유아 케어 의사결정 지원 앱 (4인 팀 졸업 작품, 2026.03 ~)
+#### [BabySense](https://github.com/2skyy/BabySence) · 영유아 케어 의사결정 지원 앱 (4인 팀 졸업 작품, 2026.03 ~ 2026.12)
 
 체온·수유·수면 기록을 공인 지침으로 판정해, 보호자가 다음 행동을 정할 수 있게 돕는 앱입니다. 백엔드를 맡았습니다.
 
